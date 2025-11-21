@@ -1,0 +1,13 @@
+require('dotenv').config();
+const app = require('./app');
+const connectDB = require('./config/db');
+
+const PORT = process.env.PORT || 3000;
+const URI = process.env.MONGODB_URI;
+
+(async () => {
+  await connectDB(URI);
+  app.listen(PORT, () => {
+    console.log(`🚀 Server ascolta su http://localhost:${PORT}`);
+  });
+})();

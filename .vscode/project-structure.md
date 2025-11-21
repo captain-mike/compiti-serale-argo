@@ -1,0 +1,671 @@
+# Project Structure
+
+This file maintains an up-to-date list of project files and structure.
+
+## File Structure
+
+- 📁 `.vscode/`
+- 📁 `node/`
+  - 📁 `node\Andrea Fabbricatore/`
+    - 📁 `node\Andrea Fabbricatore\EsercizioNode/`
+      - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio/`
+        - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api/`
+          - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.vscode/`
+            - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.vscode\project-structure.md` (Markdown)
+          - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src/`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\config/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\config\db.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\controllers/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\controllers\contact.controller.js` (JavaScript)
+                - *Imports:* `../services/contact.service`
+                - *Exports:* `module.exports`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\errorHandler.js` (JavaScript)
+                - *Exports:* `module.exports`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\logger.js` (JavaScript)
+                - *Exports:* `module.exports`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\validateObjectId.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\models/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\models\contact.model.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\routes/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\routes\contact.routes.js` (JavaScript)
+                - *Imports:* `express`, `../controllers/contact.controller`, `../middleware/validateObjectId`
+                - *Exports:* `module.exports`
+                - *Routes Provided:* `POST /`, `GET /`, `GET /:id`, `PUT /:id`, `DELETE /:id`
+            - 📁 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\services/`
+              - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\services\contact.service.js` (JavaScript)
+                - *Imports:* `../models/contact.model`
+                - *Exports:* `module.exports`
+            - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\app.js` (JavaScript)
+              - *Imports:* `express`, `./middleware/logger`, `./middleware/errorHandler`, `./routes/contact.routes`
+              - *Exports:* `module.exports`
+            - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\server.js` (JavaScript)
+              - *Imports:* `./app`, `./config/db`
+          - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.env` (Unknown)
+          - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\package-lock.json` (JSON)
+          - 📄 `node\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\package.json` (JSON)
+  - 📁 `node\Elisa Resmini/`
+    - 📁 `node\Elisa Resmini\esercizio_betacom/`
+      - 📁 `node\Elisa Resmini\esercizio_betacom\.vscode/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\.vscode\project-structure.md` (Markdown)
+      - 📁 `node\Elisa Resmini\esercizio_betacom\controllers/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\controllers\contacts.controller.js` (JavaScript)
+          - *Imports:* `../services/contacts.services`, `../models/Contacts`
+          - *Exports:* `module.exports`
+      - 📁 `node\Elisa Resmini\esercizio_betacom\middleware/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\middleware\mainLogger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+      - 📁 `node\Elisa Resmini\esercizio_betacom\models/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\models\Contacts.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `node\Elisa Resmini\esercizio_betacom\routes/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\routes\contacts.route.js` (JavaScript)
+          - *Imports:* `express`, `../controllers/contacts.controller`, `../middleware/mainLogger.middleware`
+          - *Exports:* `module.exports`
+      - 📁 `node\Elisa Resmini\esercizio_betacom\services/`
+        - 📄 `node\Elisa Resmini\esercizio_betacom\services\contacts.services.js` (JavaScript)
+          - *Imports:* `../models/Contacts`
+          - *Exports:* `module.exports`
+      - 📄 `node\Elisa Resmini\esercizio_betacom\.gitignore` (Unknown)
+      - 📄 `node\Elisa Resmini\esercizio_betacom\db.js` (JavaScript)
+        - *Imports:* `mongoose`
+        - *Exports:* `module.exports`
+      - 📄 `node\Elisa Resmini\esercizio_betacom\index.js` (JavaScript)
+        - *Imports:* `express`, `./db`, `./routes/contacts.route`, `./middleware/mainLogger.middleware`
+      - 📄 `node\Elisa Resmini\esercizio_betacom\package-lock.json` (JSON)
+      - 📄 `node\Elisa Resmini\esercizio_betacom\package.json` (JSON)
+      - 📄 `node\Elisa Resmini\esercizio_betacom\README.md` (Markdown)
+  - 📁 `node\fabio-tilotta/`
+    - 📁 `node\fabio-tilotta\js-cookie/`
+      - 📁 `node\fabio-tilotta\js-cookie\.devcontainer/`
+        - 📄 `node\fabio-tilotta\js-cookie\.devcontainer\devcontainer.json` (JSON)
+        - 📄 `node\fabio-tilotta\js-cookie\.devcontainer\Dockerfile` (Unknown)
+      - 📁 `node\fabio-tilotta\js-cookie\.github/`
+        - 📁 `node\fabio-tilotta\js-cookie\.github\ISSUE_TEMPLATE/`
+          - 📄 `node\fabio-tilotta\js-cookie\.github\ISSUE_TEMPLATE\bug_report.md` (Markdown)
+          - 📄 `node\fabio-tilotta\js-cookie\.github\ISSUE_TEMPLATE\feature_request.md` (Markdown)
+        - 📁 `node\fabio-tilotta\js-cookie\.github\workflows/`
+          - 📄 `node\fabio-tilotta\js-cookie\.github\workflows\ci.yml` (Unknown)
+          - 📄 `node\fabio-tilotta\js-cookie\.github\workflows\release.yml` (Unknown)
+          - 📄 `node\fabio-tilotta\js-cookie\.github\workflows\stale-bot.yml` (Unknown)
+        - 📄 `node\fabio-tilotta\js-cookie\.github\dependabot.yml` (Unknown)
+      - 📁 `node\fabio-tilotta\js-cookie\.vscode/`
+        - 📄 `node\fabio-tilotta\js-cookie\.vscode\extensions.json` (JSON)
+        - 📄 `node\fabio-tilotta\js-cookie\.vscode\project-structure.md` (Markdown)
+      - 📁 `node\fabio-tilotta\js-cookie\examples/`
+        - 📁 `node\fabio-tilotta\js-cookie\examples\es-module/`
+          - 📁 `node\fabio-tilotta\js-cookie\examples\es-module\src/`
+            - 📄 `node\fabio-tilotta\js-cookie\examples\es-module\src\main.js` (JavaScript)
+              - *Imports:* `js-cookie`
+          - 📄 `node\fabio-tilotta\js-cookie\examples\es-module\package.json` (JSON)
+        - 📁 `node\fabio-tilotta\js-cookie\examples\webpack/`
+          - 📁 `node\fabio-tilotta\js-cookie\examples\webpack\src/`
+            - 📄 `node\fabio-tilotta\js-cookie\examples\webpack\src\index.js` (JavaScript)
+              - *Imports:* `js-cookie`
+          - 📄 `node\fabio-tilotta\js-cookie\examples\webpack\.gitignore` (Unknown)
+          - 📄 `node\fabio-tilotta\js-cookie\examples\webpack\package.json` (JSON)
+          - 📄 `node\fabio-tilotta\js-cookie\examples\webpack\server.js` (JavaScript)
+            - *Imports:* `node-static`
+      - 📁 `node\fabio-tilotta\js-cookie\src/`
+        - 📄 `node\fabio-tilotta\js-cookie\src\api.mjs` (Unknown)
+        - 📄 `node\fabio-tilotta\js-cookie\src\assign.mjs` (Unknown)
+        - 📄 `node\fabio-tilotta\js-cookie\src\converter.mjs` (Unknown)
+      - 📁 `node\fabio-tilotta\js-cookie\test/`
+        - 📁 `node\fabio-tilotta\js-cookie\test\sub/`
+          - 📄 `node\fabio-tilotta\js-cookie\test\sub\index.html` (HTML)
+          - 📄 `node\fabio-tilotta\js-cookie\test\sub\tests.js` (JavaScript)
+            - *Routes Provided:* `GET /`, `GET /sub`, `GET /`, `GET /sub`
+        - 📄 `node\fabio-tilotta\js-cookie\test\encoding.html` (HTML)
+        - 📄 `node\fabio-tilotta\js-cookie\test\encoding.js` (JavaScript)
+        - 📄 `node\fabio-tilotta\js-cookie\test\fix-qunit-reference.js` (JavaScript)
+        - 📄 `node\fabio-tilotta\js-cookie\test\index.html` (HTML)
+        - 📄 `node\fabio-tilotta\js-cookie\test\missing_semicolon.html` (HTML)
+        - 📄 `node\fabio-tilotta\js-cookie\test\module.html` (HTML)
+        - 📄 `node\fabio-tilotta\js-cookie\test\module.mjs` (Unknown)
+        - 📄 `node\fabio-tilotta\js-cookie\test\node.js` (JavaScript)
+          - *Imports:* `../dist/js.cookie.min.js`
+        - 📄 `node\fabio-tilotta\js-cookie\test\tests.js` (JavaScript)
+          - *Routes Provided:* `GET /bar`, `GET /foo`, `GET /foo`, `GET /`, `GET /foo`, `GET /baz`, `GET /;domain=sub.domain.com`, `GET /`, `GET /bar`, `GET /foo`, `GET /foo`, `GET /`, `GET /foo`, `GET /baz`, `GET /;domain=sub.domain.com`, `GET /`
+        - 📄 `node\fabio-tilotta\js-cookie\test\utils.js` (JavaScript)
+      - 📄 `node\fabio-tilotta\js-cookie\.gitignore` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\.nano-staged.mjs` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\.npmrc` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\.prettierignore` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\.release-it.json` (JSON)
+      - 📄 `node\fabio-tilotta\js-cookie\.simple-git-hooks.json` (JSON)
+      - 📄 `node\fabio-tilotta\js-cookie\browserstack.json` (JSON)
+      - 📄 `node\fabio-tilotta\js-cookie\CODE_OF_CONDUCT.md` (Markdown)
+      - 📄 `node\fabio-tilotta\js-cookie\CONTRIBUTING.md` (Markdown)
+      - 📄 `node\fabio-tilotta\js-cookie\eslint.config.mjs` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\Gruntfile.js` (JavaScript)
+        - *Exports:* `module.exports`
+      - 📄 `node\fabio-tilotta\js-cookie\index.js` (JavaScript)
+        - *Exports:* `module.exports`
+      - 📄 `node\fabio-tilotta\js-cookie\LICENSE` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\package.json` (JSON)
+      - 📄 `node\fabio-tilotta\js-cookie\prettier.config.mjs` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\README.md` (Markdown)
+      - 📄 `node\fabio-tilotta\js-cookie\rollup.config.mjs` (Unknown)
+      - 📄 `node\fabio-tilotta\js-cookie\SECURITY.md` (Markdown)
+      - 📄 `node\fabio-tilotta\js-cookie\SERVER_SIDE.md` (Markdown)
+  - 📁 `node\k.manno/`
+    - 📁 `node\k.manno\rubrica-api/`
+      - 📁 `node\k.manno\rubrica-api\.vscode/`
+        - 📄 `node\k.manno\rubrica-api\.vscode\project-structure.md` (Markdown)
+      - 📁 `node\k.manno\rubrica-api\src/`
+        - 📁 `node\k.manno\rubrica-api\src\config/`
+          - 📄 `node\k.manno\rubrica-api\src\config\db.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `node\k.manno\rubrica-api\src\controllers/`
+          - 📄 `node\k.manno\rubrica-api\src\controllers\contactController.js` (JavaScript)
+            - *Imports:* `../services/contactServices`
+        - 📁 `node\k.manno\rubrica-api\src\logs/`
+        - 📁 `node\k.manno\rubrica-api\src\middleware/`
+          - 📄 `node\k.manno\rubrica-api\src\middleware\errorHandler.js` (JavaScript)
+          - 📄 `node\k.manno\rubrica-api\src\middleware\logger.js` (JavaScript)
+            - *Imports:* `morgan`, `fs`, `path`
+            - *Exports:* `module.exports`
+        - 📁 `node\k.manno\rubrica-api\src\models/`
+          - 📄 `node\k.manno\rubrica-api\src\models\contacts.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `node\k.manno\rubrica-api\src\routes/`
+          - 📄 `node\k.manno\rubrica-api\src\routes\contactRoutes.js` (JavaScript)
+            - *Imports:* `../controllers/contactController`, `express`, `../middleware/logger`
+            - *Exports:* `module.exports`
+            - *Routes Provided:* `POST /`, `GET /`, `GET /:id`, `PUT /:id`, `DELETE /:id`
+        - 📁 `node\k.manno\rubrica-api\src\services/`
+          - 📄 `node\k.manno\rubrica-api\src\services\contactServices.js` (JavaScript)
+            - *Imports:* `../models/contacts`, `mongoose`
+        - 📄 `node\k.manno\rubrica-api\src\app.js` (JavaScript)
+          - *Imports:* `express`, `./config/db`, `./middleware/logger`, `./routes/contactRoutes`
+          - *Exports:* `module.exports`
+          - *Routes Provided:* `GET /`
+        - 📄 `node\k.manno\rubrica-api\src\server.js` (JavaScript)
+          - *Imports:* `./app`
+      - 📄 `node\k.manno\rubrica-api\.env` (Unknown)
+      - 📄 `node\k.manno\rubrica-api\package-lock.json` (JSON)
+      - 📄 `node\k.manno\rubrica-api\package.json` (JSON)
+  - 📁 `node\Mirco/`
+    - 📁 `node\Mirco\L8/`
+      - 📁 `node\Mirco\L8\.vscode/`
+        - 📄 `node\Mirco\L8\.vscode\project-structure.md` (Markdown)
+      - 📁 `node\Mirco\L8\contacts-api/`
+        - 📁 `node\Mirco\L8\contacts-api\config/`
+          - 📄 `node\Mirco\L8\contacts-api\config\database.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `node\Mirco\L8\contacts-api\controllers/`
+          - 📄 `node\Mirco\L8\contacts-api\controllers\contactController.js` (JavaScript)
+            - *Imports:* `../services/contactService`
+            - *Exports:* `module.exports`
+        - 📁 `node\Mirco\L8\contacts-api\middleware/`
+          - 📄 `node\Mirco\L8\contacts-api\middleware\errorHandler.js` (JavaScript)
+            - *Exports:* `module.exports`
+          - 📄 `node\Mirco\L8\contacts-api\middleware\logger.js` (JavaScript)
+            - *Exports:* `module.exports`
+        - 📁 `node\Mirco\L8\contacts-api\models/`
+          - 📄 `node\Mirco\L8\contacts-api\models\Contact.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `node\Mirco\L8\contacts-api\routes/`
+          - 📄 `node\Mirco\L8\contacts-api\routes\contactRoutes.js` (JavaScript)
+            - *Imports:* `express`, `../controllers/contactController`
+            - *Exports:* `module.exports`
+            - *Routes Provided:* `GET /`, `GET /:id`, `POST /`, `PUT /:id`, `DELETE /:id`
+        - 📁 `node\Mirco\L8\contacts-api\services/`
+          - 📄 `node\Mirco\L8\contacts-api\services\contactService.js` (JavaScript)
+            - *Imports:* `../models/Contact`
+            - *Exports:* `module.exports`
+        - 📄 `node\Mirco\L8\contacts-api\.env` (Unknown)
+        - 📄 `node\Mirco\L8\contacts-api\app.js` (JavaScript)
+          - *Imports:* `express`, `cors`, `./config/database`, `./routes/contactRoutes`, `./middleware/logger`, `./middleware/errorHandler`
+          - *Routes Provided:* `GET /`
+        - 📄 `node\Mirco\L8\contacts-api\package-lock.json` (JSON)
+        - 📄 `node\Mirco\L8\contacts-api\package.json` (JSON)
+        - 📄 `node\Mirco\L8\contacts-api\README.md` (Markdown)
+      - 📁 `node\Mirco\L8\mongo-init/`
+        - 📄 `node\Mirco\L8\mongo-init\init-contacts.js` (JavaScript)
+      - 📄 `node\Mirco\L8\docker-compose.yml` (Unknown)
+      - 📄 `node\Mirco\L8\README.md` (Markdown)
+  - 📁 `node\simone-cavanna/`
+    - 📁 `node\simone-cavanna\contacts-api/`
+      - 📁 `node\simone-cavanna\contacts-api\.vscode/`
+        - 📄 `node\simone-cavanna\contacts-api\.vscode\project-structure.md` (Markdown)
+      - 📁 `node\simone-cavanna\contacts-api\controllers/`
+        - 📄 `node\simone-cavanna\contacts-api\controllers\contacts.controller.js` (JavaScript)
+          - *Imports:* `mongoose`, `../services/contacts.service`
+          - *Exports:* `module.exports`
+      - 📁 `node\simone-cavanna\contacts-api\databases/`
+        - 📄 `node\simone-cavanna\contacts-api\databases\mongo.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `node\simone-cavanna\contacts-api\middleware/`
+        - 📄 `node\simone-cavanna\contacts-api\middleware\errorLogger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+        - 📄 `node\simone-cavanna\contacts-api\middleware\logger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+      - 📁 `node\simone-cavanna\contacts-api\models/`
+        - 📄 `node\simone-cavanna\contacts-api\models\Contact.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `node\simone-cavanna\contacts-api\routes/`
+        - 📄 `node\simone-cavanna\contacts-api\routes\contacts.route.js` (JavaScript)
+          - *Imports:* `express`, `../controllers/contacts.controller`
+          - *Exports:* `module.exports`
+      - 📁 `node\simone-cavanna\contacts-api\services/`
+        - 📄 `node\simone-cavanna\contacts-api\services\contacts.service.js` (JavaScript)
+          - *Imports:* `../models/Contact`
+          - *Exports:* `module.exports`
+      - 📄 `node\simone-cavanna\contacts-api\.env` (Unknown)
+      - 📄 `node\simone-cavanna\contacts-api\index.js` (JavaScript)
+        - *Imports:* `express`, `./middleware/logger.middleware`, `./middleware/errorLogger.middleware`, `./databases/mongo`, `./routes/contacts.route`
+      - 📄 `node\simone-cavanna\contacts-api\package-lock.json` (JSON)
+      - 📄 `node\simone-cavanna\contacts-api\package.json` (JSON)
+      - 📄 `node\simone-cavanna\contacts-api\README.md` (Markdown)
+- 📁 `vue/`
+  - 📁 `vue\Andrea Fabbricatore/`
+    - 📁 `vue\Andrea Fabbricatore\.vscode/`
+      - 📄 `vue\Andrea Fabbricatore\.vscode\project-structure.md` (Markdown)
+    - 📁 `vue\Andrea Fabbricatore\EsercizioNode/`
+      - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio/`
+        - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api/`
+          - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.vscode/`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.vscode\project-structure.md` (Markdown)
+          - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src/`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\config/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\config\db.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\controllers/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\controllers\contact.controller.js` (JavaScript)
+                - *Imports:* `../services/contact.service`
+                - *Exports:* `module.exports`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\errorHandler.js` (JavaScript)
+                - *Exports:* `module.exports`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\logger.js` (JavaScript)
+                - *Exports:* `module.exports`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\middleware\validateObjectId.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\models/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\models\contact.model.js` (JavaScript)
+                - *Imports:* `mongoose`
+                - *Exports:* `module.exports`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\routes/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\routes\contact.routes.js` (JavaScript)
+                - *Imports:* `express`, `../controllers/contact.controller`, `../middleware/validateObjectId`
+                - *Exports:* `module.exports`
+                - *Routes Provided:* `POST /`, `GET /`, `GET /:id`, `PUT /:id`, `DELETE /:id`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\services/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\services\contact.service.js` (JavaScript)
+                - *Imports:* `../models/contact.model`
+                - *Exports:* `module.exports`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\app.js` (JavaScript)
+              - *Imports:* `express`, `cors`, `./middleware/logger`, `./middleware/errorHandler`, `./routes/contact.routes`
+              - *Exports:* `module.exports`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\src\server.js` (JavaScript)
+              - *Imports:* `./app`, `./config/db`
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\.env` (Unknown)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\package-lock.json` (JSON)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-api\package.json` (JSON)
+        - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend/`
+          - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.vscode/`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.vscode\extensions.json` (JSON)
+          - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\public/`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\public\favicon.ico` (Unknown)
+          - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src/`
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\components/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\components\ContactDetail.vue` (Unknown)
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\components\ContactList.vue` (Unknown)
+            - 📁 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\services/`
+              - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\services\api.js` (JavaScript)
+                - *Imports:* `axios`
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\App.vue` (Unknown)
+            - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\src\main.js` (JavaScript)
+              - *Imports:* `vue`, `vue-router`, `./App.vue`, `./components/ContactList.vue`, `./components/ContactDetail.vue`
+              - *Routes Provided:* `GET /`, `GET /contact/:id`, `GET /`, `GET /contact/:id`
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.editorconfig` (Unknown)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.gitattributes` (Unknown)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.gitignore` (Unknown)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\.prettierrc.json` (JSON)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\eslint.config.js` (JavaScript)
+            - *Imports:* `eslint/config`, `globals`, `@eslint/js`, `eslint-plugin-vue`, `@vue/eslint-config-prettier/skip-formatting`
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\index.html` (HTML)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\jsconfig.json` (JSON)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\package-lock.json` (JSON)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\package.json` (JSON)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\README.md` (Markdown)
+          - 📄 `vue\Andrea Fabbricatore\EsercizioNode\Esercizio\rubrica-frontend\vite.config.js` (JavaScript)
+            - *Imports:* `node:url`, `vite`, `@vitejs/plugin-vue`, `vite-plugin-vue-devtools`
+  - 📁 `vue\Elisa Resmini/`
+    - 📁 `vue\Elisa Resmini\esercizio_betacom/`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\.vscode/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\.vscode\project-structure.md` (Markdown)
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\client/`
+        - 📁 `vue\Elisa Resmini\esercizio_betacom\client\.vscode/`
+          - 📄 `vue\Elisa Resmini\esercizio_betacom\client\.vscode\extensions.json` (JSON)
+        - 📁 `vue\Elisa Resmini\esercizio_betacom\client\public/`
+          - 📄 `vue\Elisa Resmini\esercizio_betacom\client\public\favicon.ico` (Unknown)
+        - 📁 `vue\Elisa Resmini\esercizio_betacom\client\src/`
+          - 📁 `vue\Elisa Resmini\esercizio_betacom\client\src\api/`
+            - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\api\useContacts.js` (JavaScript)
+          - 📁 `vue\Elisa Resmini\esercizio_betacom\client\src\components/`
+            - 📁 `vue\Elisa Resmini\esercizio_betacom\client\src\components\views/`
+              - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\views\Home.vue` (Unknown)
+              - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\views\NotFound.vue` (Unknown)
+              - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\views\SingleContact.vue` (Unknown)
+            - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\Contact.vue` (Unknown)
+            - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\ContactForm.vue` (Unknown)
+            - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\components\LoadingSpinner.vue` (Unknown)
+          - 📁 `vue\Elisa Resmini\esercizio_betacom\client\src\routes/`
+            - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\routes\router.js` (JavaScript)
+              - *Imports:* `vue-router`, `@/components/views/Home.vue`, `@/components/views/SingleContact.vue`, `@/components/views/NotFound.vue`
+              - *Routes Provided:* `GET /`, `GET /contact/:id`, `GET /404`, `GET /`, `GET /contact/:id`, `GET /404`, `GET /:pathMatch(.*)*`
+          - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\App.vue` (Unknown)
+          - 📄 `vue\Elisa Resmini\esercizio_betacom\client\src\main.js` (JavaScript)
+            - *Imports:* `vue`, `./App.vue`, `./routes/router.js`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\.gitignore` (Unknown)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\index.html` (HTML)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\jsconfig.json` (JSON)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\package-lock.json` (JSON)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\package.json` (JSON)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\README.md` (Markdown)
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\client\vite.config.js` (JavaScript)
+          - *Imports:* `node:url`, `vite`, `@vitejs/plugin-vue`, `vite-plugin-vue-devtools`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\controllers/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\controllers\contacts.controller.js` (JavaScript)
+          - *Imports:* `../services/contacts.services`, `../models/Contacts`
+          - *Exports:* `module.exports`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\middleware/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\middleware\jsonErrorHandler.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\middleware\mainLogger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\models/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\models\Contacts.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\routes/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\routes\contacts.route.js` (JavaScript)
+          - *Imports:* `express`, `../controllers/contacts.controller`, `../middleware/mainLogger.middleware`
+          - *Exports:* `module.exports`
+      - 📁 `vue\Elisa Resmini\esercizio_betacom\services/`
+        - 📄 `vue\Elisa Resmini\esercizio_betacom\services\contacts.services.js` (JavaScript)
+          - *Imports:* `../models/Contacts`
+          - *Exports:* `module.exports`
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\.gitignore` (Unknown)
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\db.js` (JavaScript)
+        - *Imports:* `mongoose`
+        - *Exports:* `module.exports`
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\index.js` (JavaScript)
+        - *Imports:* `express`, `cors`, `./db`, `./routes/contacts.route`, `./middleware/mainLogger.middleware`, `./middleware/jsonErrorHandler.middleware`
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\package-lock.json` (JSON)
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\package.json` (JSON)
+      - 📄 `vue\Elisa Resmini\esercizio_betacom\README.md` (Markdown)
+  - 📁 `vue\k.manno/`
+    - 📁 `vue\k.manno\.vscode/`
+      - 📄 `vue\k.manno\.vscode\project-structure.md` (Markdown)
+    - 📁 `vue\k.manno\rubrica/`
+      - 📁 `vue\k.manno\rubrica\src/`
+        - 📁 `vue\k.manno\rubrica\src\config/`
+          - 📄 `vue\k.manno\rubrica\src\config\db.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `vue\k.manno\rubrica\src\controllers/`
+          - 📄 `vue\k.manno\rubrica\src\controllers\contactController.js` (JavaScript)
+            - *Imports:* `../services/contactServices`
+        - 📁 `vue\k.manno\rubrica\src\logs/`
+        - 📁 `vue\k.manno\rubrica\src\middleware/`
+          - 📄 `vue\k.manno\rubrica\src\middleware\errorHandler.js` (JavaScript)
+          - 📄 `vue\k.manno\rubrica\src\middleware\logger.js` (JavaScript)
+            - *Imports:* `morgan`, `fs`, `path`
+            - *Exports:* `module.exports`
+        - 📁 `vue\k.manno\rubrica\src\models/`
+          - 📄 `vue\k.manno\rubrica\src\models\contacts.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `vue\k.manno\rubrica\src\routes/`
+          - 📄 `vue\k.manno\rubrica\src\routes\contactRoutes.js` (JavaScript)
+            - *Imports:* `../controllers/contactController`, `express`, `../middleware/logger`
+            - *Exports:* `module.exports`
+            - *Routes Provided:* `POST /`, `GET /`, `GET /:id`, `PUT /:id`, `DELETE /:id`
+        - 📁 `vue\k.manno\rubrica\src\services/`
+          - 📄 `vue\k.manno\rubrica\src\services\contactServices.js` (JavaScript)
+            - *Imports:* `../models/contacts`, `mongoose`
+        - 📄 `vue\k.manno\rubrica\src\app.js` (JavaScript)
+          - *Imports:* `express`, `./config/db`, `./middleware/logger`, `./routes/contactRoutes`, `cors`
+          - *Exports:* `module.exports`
+          - *Routes Provided:* `GET /`
+        - 📄 `vue\k.manno\rubrica\src\server.js` (JavaScript)
+          - *Imports:* `./app`
+      - 📄 `vue\k.manno\rubrica\.env` (Unknown)
+      - 📄 `vue\k.manno\rubrica\package-lock.json` (JSON)
+      - 📄 `vue\k.manno\rubrica\package.json` (JSON)
+    - 📁 `vue\k.manno\rubricafront/`
+      - 📁 `vue\k.manno\rubricafront\rub-front/`
+        - 📁 `vue\k.manno\rubricafront\rub-front\.vscode/`
+          - 📄 `vue\k.manno\rubricafront\rub-front\.vscode\extensions.json` (JSON)
+        - 📁 `vue\k.manno\rubricafront\rub-front\public/`
+          - 📄 `vue\k.manno\rubricafront\rub-front\public\vite.svg` (Unknown)
+        - 📁 `vue\k.manno\rubricafront\rub-front\src/`
+          - 📁 `vue\k.manno\rubricafront\rub-front\src\assets/`
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\assets\vue.svg` (Unknown)
+          - 📁 `vue\k.manno\rubricafront\rub-front\src\components/`
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\components\FootBar.vue` (Unknown)
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\components\HelloWorld.vue` (Unknown)
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\components\Navbar.vue` (Unknown)
+          - 📁 `vue\k.manno\rubricafront\rub-front\src\router/`
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\router\index.js` (JavaScript)
+              - *Imports:* `vue-router`, `../view/Home.vue`, `../view/dati.vue`
+              - *Routes Provided:* `GET /`, `GET /dati`, `GET /`, `GET /dati`
+          - 📁 `vue\k.manno\rubricafront\rub-front\src\services/`
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\services\api.ts` (TypeScript)
+              - *Imports:* `axios`
+          - 📁 `vue\k.manno\rubricafront\rub-front\src\view/`
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\view\about.vue` (Unknown)
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\view\dati.vue` (Unknown)
+            - 📄 `vue\k.manno\rubricafront\rub-front\src\view\Home.vue` (Unknown)
+          - 📄 `vue\k.manno\rubricafront\rub-front\src\App.vue` (Unknown)
+          - 📄 `vue\k.manno\rubricafront\rub-front\src\main.ts` (TypeScript)
+            - *Imports:* `vue`, `./style.css`, `./App.vue`, `./router/index`
+          - 📄 `vue\k.manno\rubricafront\rub-front\src\shims-vue.d.ts` (TypeScript)
+            - *Imports:* `vue`
+          - 📄 `vue\k.manno\rubricafront\rub-front\src\style.css` (CSS)
+        - 📄 `vue\k.manno\rubricafront\rub-front\.gitignore` (Unknown)
+        - 📄 `vue\k.manno\rubricafront\rub-front\index.html` (HTML)
+        - 📄 `vue\k.manno\rubricafront\rub-front\package-lock.json` (JSON)
+        - 📄 `vue\k.manno\rubricafront\rub-front\package.json` (JSON)
+        - 📄 `vue\k.manno\rubricafront\rub-front\README.md` (Markdown)
+        - 📄 `vue\k.manno\rubricafront\rub-front\tsconfig.app.json` (JSON)
+        - 📄 `vue\k.manno\rubricafront\rub-front\tsconfig.json` (JSON)
+        - 📄 `vue\k.manno\rubricafront\rub-front\tsconfig.node.json` (JSON)
+        - 📄 `vue\k.manno\rubricafront\rub-front\vite.config.ts` (TypeScript)
+          - *Imports:* `vite`, `@vitejs/plugin-vue`
+  - 📁 `vue\Mirco/`
+    - 📁 `vue\Mirco\L8/`
+      - 📁 `vue\Mirco\L8\.vscode/`
+        - 📄 `vue\Mirco\L8\.vscode\project-structure.md` (Markdown)
+      - 📁 `vue\Mirco\L8\contacts-api/`
+        - 📁 `vue\Mirco\L8\contacts-api\config/`
+          - 📄 `vue\Mirco\L8\contacts-api\config\database.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `vue\Mirco\L8\contacts-api\controllers/`
+          - 📄 `vue\Mirco\L8\contacts-api\controllers\contactController.js` (JavaScript)
+            - *Imports:* `../services/contactService`
+            - *Exports:* `module.exports`
+        - 📁 `vue\Mirco\L8\contacts-api\middleware/`
+          - 📄 `vue\Mirco\L8\contacts-api\middleware\errorHandler.js` (JavaScript)
+            - *Exports:* `module.exports`
+          - 📄 `vue\Mirco\L8\contacts-api\middleware\logger.js` (JavaScript)
+            - *Exports:* `module.exports`
+        - 📁 `vue\Mirco\L8\contacts-api\models/`
+          - 📄 `vue\Mirco\L8\contacts-api\models\Contact.js` (JavaScript)
+            - *Imports:* `mongoose`
+            - *Exports:* `module.exports`
+        - 📁 `vue\Mirco\L8\contacts-api\routes/`
+          - 📄 `vue\Mirco\L8\contacts-api\routes\contactRoutes.js` (JavaScript)
+            - *Imports:* `express`, `../controllers/contactController`
+            - *Exports:* `module.exports`
+            - *Routes Provided:* `GET /`, `GET /:id`, `POST /`, `PUT /:id`, `DELETE /:id`
+        - 📁 `vue\Mirco\L8\contacts-api\services/`
+          - 📄 `vue\Mirco\L8\contacts-api\services\contactService.js` (JavaScript)
+            - *Imports:* `../models/Contact`
+            - *Exports:* `module.exports`
+        - 📄 `vue\Mirco\L8\contacts-api\.env` (Unknown)
+        - 📄 `vue\Mirco\L8\contacts-api\app.js` (JavaScript)
+          - *Imports:* `express`, `cors`, `./config/database`, `./routes/contactRoutes`, `./middleware/logger`, `./middleware/errorHandler`
+          - *Routes Provided:* `GET /`
+        - 📄 `vue\Mirco\L8\contacts-api\package-lock.json` (JSON)
+        - 📄 `vue\Mirco\L8\contacts-api\package.json` (JSON)
+        - 📄 `vue\Mirco\L8\contacts-api\README.md` (Markdown)
+      - 📁 `vue\Mirco\L8\frontend-vue/`
+        - 📁 `vue\Mirco\L8\frontend-vue\e2e/`
+          - 📄 `vue\Mirco\L8\frontend-vue\e2e\tsconfig.json` (JSON)
+          - 📄 `vue\Mirco\L8\frontend-vue\e2e\vue.spec.ts` (TypeScript)
+            - *Imports:* `@playwright/test`
+        - 📁 `vue\Mirco\L8\frontend-vue\public/`
+          - 📄 `vue\Mirco\L8\frontend-vue\public\favicon.ico` (Unknown)
+        - 📁 `vue\Mirco\L8\frontend-vue\src/`
+          - 📁 `vue\Mirco\L8\frontend-vue\src\components/`
+            - 📄 `vue\Mirco\L8\frontend-vue\src\components\ContactsTable.vue` (Unknown)
+          - 📁 `vue\Mirco\L8\frontend-vue\src\services/`
+            - 📄 `vue\Mirco\L8\frontend-vue\src\services\api.js` (JavaScript)
+          - 📄 `vue\Mirco\L8\frontend-vue\src\App.vue` (Unknown)
+          - 📄 `vue\Mirco\L8\frontend-vue\src\main.ts` (TypeScript)
+            - *Imports:* `vue`, `./App.vue`
+        - 📄 `vue\Mirco\L8\frontend-vue\.editorconfig` (Unknown)
+        - 📄 `vue\Mirco\L8\frontend-vue\.gitattributes` (Unknown)
+        - 📄 `vue\Mirco\L8\frontend-vue\.gitignore` (Unknown)
+        - 📄 `vue\Mirco\L8\frontend-vue\env.d.ts` (TypeScript)
+        - 📄 `vue\Mirco\L8\frontend-vue\eslint.config.ts` (TypeScript)
+          - *Imports:* `eslint/config`, `@vue/eslint-config-typescript`, `eslint-plugin-vue`, `@vitest/eslint-plugin`, `eslint-plugin-playwright`
+        - 📄 `vue\Mirco\L8\frontend-vue\index.html` (HTML)
+        - 📄 `vue\Mirco\L8\frontend-vue\package-lock.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\package.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\playwright.config.ts` (TypeScript)
+          - *Imports:* `node:process`, `@playwright/test`
+        - 📄 `vue\Mirco\L8\frontend-vue\README.md` (Markdown)
+        - 📄 `vue\Mirco\L8\frontend-vue\tsconfig.app.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\tsconfig.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\tsconfig.node.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\tsconfig.vitest.json` (JSON)
+        - 📄 `vue\Mirco\L8\frontend-vue\vite.config.ts` (TypeScript)
+          - *Imports:* `node:url`, `vite`, `@vitejs/plugin-vue`, `@vitejs/plugin-vue-jsx`, `vite-plugin-vue-devtools`
+        - 📄 `vue\Mirco\L8\frontend-vue\vitest.config.ts` (TypeScript)
+          - *Imports:* `node:url`, `vitest/config`, `./vite.config`
+      - 📁 `vue\Mirco\L8\mongo-init/`
+        - 📄 `vue\Mirco\L8\mongo-init\init-contacts.js` (JavaScript)
+      - 📄 `vue\Mirco\L8\.gitignore` (Unknown)
+      - 📄 `vue\Mirco\L8\docker-compose.yml` (Unknown)
+      - 📄 `vue\Mirco\L8\README.md` (Markdown)
+  - 📁 `vue\node/`
+    - 📁 `vue\node\.vscode/`
+      - 📄 `vue\node\.vscode\project-structure.md` (Markdown)
+    - 📁 `vue\node\client/`
+      - 📁 `vue\node\client\src/`
+        - 📁 `vue\node\client\src\components/`
+          - 📄 `vue\node\client\src\components\ContactForm.vue` (Unknown)
+          - 📄 `vue\node\client\src\components\ContactList.vue` (Unknown)
+          - 📄 `vue\node\client\src\components\Modal.vue` (Unknown)
+        - 📁 `vue\node\client\src\router/`
+          - 📄 `vue\node\client\src\router\index.js` (JavaScript)
+            - *Imports:* `vue-router`, `../components/ContactList.vue`, `../components/ContactForm.vue`, `../views/Home.vue`, `../views/About.vue`
+            - *Routes Provided:* `GET /`, `GET /contacts`, `GET /about`, `GET /contatti/nuovo`, `GET /contatti/:id`, `GET /`, `GET /contacts`, `GET /about`, `GET /contatti/nuovo`, `GET /contatti/:id`
+        - 📁 `vue\node\client\src\services/`
+          - 📄 `vue\node\client\src\services\api.js` (JavaScript)
+            - *Imports:* `axios`
+          - 📄 `vue\node\client\src\services\contactService.js` (JavaScript)
+            - *Imports:* `./api`
+        - 📁 `vue\node\client\src\views/`
+          - 📄 `vue\node\client\src\views\About.vue` (Unknown)
+          - 📄 `vue\node\client\src\views\ContactList.vue` (Unknown)
+          - 📄 `vue\node\client\src\views\Home.vue` (Unknown)
+        - 📄 `vue\node\client\src\App.vue` (Unknown)
+        - 📄 `vue\node\client\src\main.js` (JavaScript)
+          - *Imports:* `vue`, `./App.vue`, `./router`
+      - 📄 `vue\node\client\index.html` (HTML)
+      - 📄 `vue\node\client\package-lock.json` (JSON)
+      - 📄 `vue\node\client\package.json` (JSON)
+      - 📄 `vue\node\client\temp.js` (JavaScript)
+      - 📄 `vue\node\client\vite.config.js` (JavaScript)
+        - *Imports:* `vite`, `@vitejs/plugin-vue`
+    - 📁 `vue\node\controllers/`
+      - 📄 `vue\node\controllers\contactController.js` (JavaScript)
+        - *Imports:* `../services/contactService`
+        - *Exports:* `module.exports`
+    - 📁 `vue\node\middleware/`
+      - 📄 `vue\node\middleware\logger.js` (JavaScript)
+        - *Exports:* `module.exports`
+    - 📁 `vue\node\models/`
+      - 📄 `vue\node\models\Contact.js` (JavaScript)
+        - *Imports:* `mongoose`
+        - *Exports:* `module.exports`
+    - 📁 `vue\node\routes/`
+      - 📄 `vue\node\routes\contactRoutes.js` (JavaScript)
+        - *Imports:* `express`, `../controllers/contactController`
+        - *Exports:* `module.exports`
+        - *Routes Provided:* `GET /`, `GET /:id`, `POST /`, `PUT /:id`, `DELETE /:id`
+    - 📁 `vue\node\services/`
+      - 📄 `vue\node\services\contactService.js` (JavaScript)
+        - *Imports:* `../models/Contact`
+        - *Exports:* `module.exports`
+    - 📄 `vue\node\.gitignore` (Unknown)
+    - 📄 `vue\node\app.js` (JavaScript)
+      - *Imports:* `express`, `mongoose`, `cors`, `./middleware/logger`, `./routes/contactRoutes`
+      - *Exports:* `module.exports`
+      - *Routes Provided:* `GET /`
+    - 📄 `vue\node\package-lock.json` (JSON)
+    - 📄 `vue\node\package.json` (JSON)
+    - 📄 `vue\node\server.js` (JavaScript)
+      - *Imports:* `./app`
+    - 📄 `vue\node\text.js` (JavaScript)
+      - *Imports:* `mongoose`
+  - 📁 `vue\simone-cavanna/`
+    - 📁 `vue\simone-cavanna\contacts-api/`
+      - 📁 `vue\simone-cavanna\contacts-api\.vscode/`
+        - 📄 `vue\simone-cavanna\contacts-api\.vscode\project-structure.md` (Markdown)
+      - 📁 `vue\simone-cavanna\contacts-api\controllers/`
+        - 📄 `vue\simone-cavanna\contacts-api\controllers\contacts.controller.js` (JavaScript)
+          - *Imports:* `mongoose`, `../services/contacts.service`
+          - *Exports:* `module.exports`
+      - 📁 `vue\simone-cavanna\contacts-api\databases/`
+        - 📄 `vue\simone-cavanna\contacts-api\databases\mongo.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `vue\simone-cavanna\contacts-api\middleware/`
+        - 📄 `vue\simone-cavanna\contacts-api\middleware\errorLogger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+        - 📄 `vue\simone-cavanna\contacts-api\middleware\logger.middleware.js` (JavaScript)
+          - *Exports:* `module.exports`
+      - 📁 `vue\simone-cavanna\contacts-api\models/`
+        - 📄 `vue\simone-cavanna\contacts-api\models\Contact.js` (JavaScript)
+          - *Imports:* `mongoose`
+          - *Exports:* `module.exports`
+      - 📁 `vue\simone-cavanna\contacts-api\routes/`
+        - 📄 `vue\simone-cavanna\contacts-api\routes\contacts.route.js` (JavaScript)
+          - *Imports:* `express`, `../controllers/contacts.controller`
+          - *Exports:* `module.exports`
+      - 📁 `vue\simone-cavanna\contacts-api\services/`
+        - 📄 `vue\simone-cavanna\contacts-api\services\contacts.service.js` (JavaScript)
+          - *Imports:* `../models/Contact`
+          - *Exports:* `module.exports`
+      - 📄 `vue\simone-cavanna\contacts-api\.env` (Unknown)
+      - 📄 `vue\simone-cavanna\contacts-api\index.js` (JavaScript)
+        - *Imports:* `express`, `./middleware/logger.middleware`, `./middleware/errorLogger.middleware`, `./databases/mongo`, `./routes/contacts.route`
+      - 📄 `vue\simone-cavanna\contacts-api\package-lock.json` (JSON)
+      - 📄 `vue\simone-cavanna\contacts-api\package.json` (JSON)
+      - 📄 `vue\simone-cavanna\contacts-api\README.md` (Markdown)
+
+---
+Last updated: 2025-11-21T15:17:22.083Z
